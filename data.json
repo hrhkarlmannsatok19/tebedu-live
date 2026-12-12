@@ -2,7 +2,7 @@
  "kerusi": "N.21 Tebedu",
  "tajuk": "Penyata Pengundian",
  "tarikh": "2026-12-12",
- "kemaskini": "2026-12-12T19:13:00+08:00",
+ "kemaskini": "2026-12-12T19:35:00+08:00",
  "pengundi_berdaftar": null,
  "nota": "Angka berdasarkan laporan dan gambar Borang 14 yang dikemukakan oleh petugas, bukan keputusan rasmi SPR. Peratus berdasarkan jumlah undi calon yang direkodkan; undi ditolak tidak termasuk. Masa ialah waktu Malaysia (UTC+8).",
  "calon": [
@@ -110,9 +110,14 @@
    "daerah": "Tebedu",
    "kod": "199/21/03",
    "nama": "SK Temong",
-   "undi": null,
-   "ditolak": null,
-   "masa": null
+   "undi": {
+    "gps": 800,
+    "pbds": 103,
+    "pbk": 14,
+    "bebas": 13
+   },
+   "ditolak": 21,
+   "masa": "19:35"
   },
   {
    "id": "p08",
