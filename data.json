@@ -2,7 +2,7 @@
  "kerusi": "N.21 Tebedu",
  "tajuk": "Penyata Pengundian",
  "tarikh": "2026-12-12",
- "kemaskini": "2026-12-12T17:59:00+08:00",
+ "kemaskini": "2026-12-12T18:04:00+08:00",
  "pengundi_berdaftar": null,
  "nota": "Angka berdasarkan laporan dan gambar Borang 14 yang dikemukakan oleh petugas, bukan keputusan rasmi SPR. Peratus berdasarkan jumlah undi calon yang direkodkan; undi ditolak tidak termasuk. Masa ialah waktu Malaysia (UTC+8).",
  "calon": [
@@ -47,7 +47,7 @@
     "pbk": 4,
     "bebas": 0
    },
-   "ditolak": null,
+   "ditolak": 3,
    "masa": "17:00"
   },
   {
@@ -210,7 +210,7 @@
     "pbk": 4,
     "bebas": 3
    },
-   "ditolak": null,
+   "ditolak": 3,
    "masa": "17:03"
   },
   {
@@ -224,7 +224,7 @@
     "pbk": 6,
     "bebas": 3
    },
-   "ditolak": null,
+   "ditolak": 5,
    "masa": "17:35"
   },
   {
@@ -238,7 +238,7 @@
     "pbk": 5,
     "bebas": 2
    },
-   "ditolak": null,
+   "ditolak": 4,
    "masa": "17:01"
   },
   {
@@ -266,7 +266,7 @@
     "pbk": 4,
     "bebas": 0
    },
-   "ditolak": null,
+   "ditolak": 3,
    "masa": "15:31"
   },
   {
