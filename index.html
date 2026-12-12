@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F0F17">
+<title>N.21 Tebedu · Live count (tidak rasmi)</title>
+<meta name="claude:search" content="Papan live count tidak rasmi untuk keputusan pengundian DUN N.21 Tebedu. Menunjukkan jumlah undi setiap calon, peratus, graf trend undi terkumpul, pecahan mengikut daerah dan pusat mengundi. Gaya gelap seperti papan keputusan pilihan raya.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+/* hero */
+@media (max-width:480px){.eyebrow{letter-spacing:.14em;font-size:11px}}
+.cands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+@media (min-width:860px){.cands{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cand{position:relative;min-width:0}
+.cand .abbr{font-size:13px;font-weight:800;letter-spacing:.14em}
+.cand .big{font-size:clamp(2.6rem,1.6rem + 4.2vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-top:4px}
+.cand .pct{font-size:clamp(1.05rem,.95rem + .5vw,1.35rem);font-weight:600;margin-top:2px}
+.cand .who{font-size:13px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand .lead-tag{display:inline-block;margin-left:8px;font-size:10px;letter-spacing:.12em;padding:2px 7px;border-radius:999px;background:var(--text);color:#111;vertical-align:2px;
+opacity:0;transform:scale(.95);transition:opacity var(--d-mod) var(--ease),transform var(--d-mod) var(--pop)}
+.cand.leading .lead-tag{opacity:1;transform:none}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--card2);margin:28px 0 22px;gap:2px}
+.bar span{display:block;height:100%;transition:flex-grow 600ms var(--ease);flex:0 0 auto}
+.leadline{text-wrap:balance;font-size:clamp(1.25rem,1rem + 1.2vw,1.9rem);font-weight:780;letter-spacing:-.02em;margin:0 0 24px;min-height:1.3em}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;border-top:1px solid var(--line);padding-top:22px}
+@media (min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats .k{font-size:14px;color:var(--muted)}.stats .v{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);font-weight:780;letter-spacing:-.02em}
+.pop{animation:pop 420ms var(--pop)}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+/* grid */
+.two{display:grid;gap:16px}
+@media (min-width:1024px){.two{grid-template-columns:1.55fr 1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:14px;font-weight:650}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.chart{position:relative;margin-top:18px;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .tip{position:absolute;top:0;pointer-events:none;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:13px;
+opacity:0;transform:translateY(4px);transition:opacity var(--d-fast) var(--ease),transform var(--d-fast) var(--ease);min-width:150px;z-index:3}
+.chart .tip.on{opacity:1;transform:none}
+.chart .tip b{display:block;margin-bottom:4px}
+.lastline{margin-top:14px;font-size:14px;color:var(--muted)}
+.empty{display:grid;place-items:center;text-align:center;min-height:220px;color:var(--faint);font-size:15px;border:1px dashed var(--line2);border-radius:16px;margin-top:18px;padding:20px}
+/* districts */
+.pd{display:grid;gap:18px;margin-top:20px}
+.pd-row .top{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.pd-row .top b{font-weight:700}
+.pd-row .mini{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--card2);margin-top:8px;gap:2px}
+.pd-row .mini span{transition:flex-grow 600ms var(--ease)}
+.pd-row .meta{font-size:13px;color:var(--muted);margin-top:6px}
+/* table */
+.tbl-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+th{text-align:right;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:750;padding:12px 10px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child{text-align:left}
+tr.grp td{padding:20px 10px 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:750;text-align:left}
+tr.wait td{color:var(--faint)}
+tr.win td.w{font-weight:800}
+tr.total td{font-weight:800;border-bottom:0;font-size:16px}
+tr.fresh{animation:fresh 1.6s var(--ease)}
+@keyframes fresh{0%{background:rgba(255,255,255,.08)}100%{background:transparent}}
+.pc-name{font-weight:600}.pc-time{display:block;font-size:12px;color:var(--faint);font-weight:500}
+.cards{display:none}
+@media (max-width:760px){
+table{display:none}.cards{display:grid;gap:10px;margin-top:16px}
+.pc{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.pc.wait{background:transparent}
+.pc .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pc .t b{font-weight:650}.pc .t span{font-size:12px;color:var(--faint);white-space:nowrap}
+.pc .vals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.pc .vals div{font-size:11px;letter-spacing:.08em;font-weight:750}
+.pc .vals div strong{display:block;font-size:18px;letter-spacing:-.01em;color:var(--text)}
+.pc .mini{display:flex;height:6px;border-radius:999px;overflow:hidden;background:var(--bg);margin-top:10px;gap:2px}
+.grp-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:750;margin:12px 2px 0}
+.pc.fresh{animation:fresh 1.6s var(--ease)}
+}
+.note{font-size:14px;color:var(--muted);margin:18px 0 0;max-width:80ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media (max-width:480px){.actions{display:grid;grid-template-columns:1fr 1fr}.actions .btn{justify-content:center;white-space:nowrap;padding:0 10px;font-size:14px;gap:8px}}
+footer{margin-top:28px;font-size:13px;color:var(--faint);text-align:center}
+@media print{
+:root{--bg:#fff;--card:#fff;--card2:#f2f2f5;--line:#ddd;--line2:#ccc;--text:#111;--muted:#555;--faint:#777}
+.actions,.dot,.seg,.toast{display:none!important}.card{break-inside:avoid}
+table{display:table!important}.cards{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow" id="eyebrow">Penyata Pengundian</div>
+<h1 id="title">N.21 TEBEDU</h1>
+<p class="sub">Live count · Keputusan terkumpul</p>
+<div class="head-row">
+<span class="pill">Tidak rasmi</span>
+<span class="pill soft"><span class="dot" aria-hidden="true"></span><span id="updated">Memuatkan…</span></span>
+</div>
+</header>
+<main class="stack">
+<section class="card" aria-label="Jumlah undi">
+<div class="cands" id="cands"></div>
+<div class="bar" id="bar" role="img" aria-label="Bahagian undi"></div>
+<p class="leadline" id="leadline"></p>
+<div class="stats">
+<div><div class="k">Jumlah undi calon</div><div class="v num" id="s-total">0</div></div>
+<div><div class="k">Pusat dilapor</div><div class="v num" id="s-pusat">0 / 0</div></div>
+<div><div class="k">Undi ditolak</div><div class="v num" id="s-tolak">0</div></div>
+<div><div class="k" id="s-k4">Keluar mengundi</div><div class="v num" id="s-turnout">—</div></div>
+</div>
+</section>
+<div class="two">
+<section class="card">
+<h2>Trend undi terkumpul</h2>
+<div class="muted" style="font-size:14px;margin-top:4px">Waktu Malaysia (MYT)</div>
+<div class="legend" id="legend"></div>
+<div id="chartbox"></div>
+</section>
+<section class="card">
+<h2>Mengikut daerah mengundi</h2>
+<div class="pd" id="pd"></div>
+</section>
+</div>
+<section class="card">
+<div class="tbl-head">
+<div><h2>Pecahan keputusan</h2><div class="muted num" id="asof" style="font-size:14px;margin-top:4px"></div></div>
+<div class="seg" id="filter" role="group" aria-label="Tapis pusat">
+<span class="ind" aria-hidden="true"></span>
+<button type="button" data-f="all" aria-pressed="true">Semua</button>
+<button type="button" data-f="done" aria-pressed="false">Dilapor</button>
+<button type="button" data-f="wait" aria-pressed="false">Menunggu</button>
+</div>
+</div>
+<table id="tbl"><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+<div class="cards" id="cards"></div>
+<p class="note" id="note"></p>
+</section>
+<section class="card">
+<h2>Simpan &amp; kongsi</h2>
+<div class="actions">
+<button class="btn" id="b-csv" type="button"><span data-i="Download"></span>Eksport CSV</button>
+<button class="btn" id="b-print" type="button"><span data-i="Printer"></span>Cetak / PDF</button>
+<button class="btn" id="b-reload" type="button"><span data-i="Refresh"></span>Muat semula</button>
+<a class="btn" href="kemaskini.html"><span data-i="Edit"></span>Kemas kini data</a>
+</div>
+<p class="note">Paparan baca sahaja. Halaman menyemak <span class="num">data.json</span> setiap 60 saat untuk kemas kini yang telah diterbitkan. Keputusan bukan suapan rasmi SPR.</p>
+</section>
+</main>
+<footer>N.21 Tebedu · Kiraan tidak rasmi</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/reicon@1.2.6/cdn/reicon.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>(n||0).toLocaleString("en-US");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const BULAN=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+const KB=n=>n.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase();function icon(n){return `<re-icon icon="${KB(n)}" size="18" decorative></re-icon>`}
+document.querySelectorAll("[data-i]").forEach(e=>e.outerHTML=icon(e.dataset.i));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200)}
+let D=null,prevTotals={},prevDone=new Set(),filter="all",first=true;
+const reported=p=>p.undi&&Object.values(p.undi).some(v=>v!==null&&v!=="");
+const sumP=p=>Object.values(p.undi||{}).reduce((a,b)=>a+(+b||0),0);
+async function load(manual){
+try{
+const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+if(!r.ok) throw 0;
+D=await r.json();render();if(manual)toast("Data dikemas kini");
+}catch(e){ $("#updated").textContent="Gagal memuatkan data.json"; if(manual)toast("Gagal memuatkan data"); }
+}
+function animateNum(el,to){
+const from=+el.dataset.v||0; el.dataset.v=to;
+if(from===to){el.textContent=fmt(to);return}
+if(RM||first){el.textContent=fmt(to);return}
+const t0=performance.now(),dur=700;
+(function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(step)})(t0);
+el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
+}
+function render(){
+const C=D.calon,P=D.pusat;
+const d=new Date(D.tarikh+"T00:00:00+08:00");
+$("#eyebrow").textContent=`${D.tajuk||"Penyata Pengundian"} · ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+$("#title").textContent=D.kerusi.toUpperCase();
+document.title=`${D.kerusi} · Live count (tidak rasmi)`;
+const ks=D.kemaskini?(()=>{const k=new Date(D.kemaskini.slice(0,10)+"T00:00:00+08:00");return `${k.getDate()} ${BULAN[k.getMonth()]} ${k.getFullYear()}, ${D.kemaskini.slice(11,16)} MYT`})():null;
+$("#updated").textContent=ks?`Data dikemas kini setakat ${ks}`:"Menunggu laporan pertama";
+$("#asof").textContent=ks?`Data dikemas kini setakat ${ks}`:"Belum ada data dikemas kini";
+const tot={};C.forEach(c=>tot[c.id]=0);let tolak=0;const done=P.filter(reported);
+done.forEach(p=>{C.forEach(c=>tot[c.id]+=(+p.undi[c.id]||0));tolak+=(+p.ditolak||0)});
+const all=Object.values(tot).reduce((a,b)=>a+b,0);
+const ranked=[...C].sort((a,b)=>tot[b.id]-tot[a.id]);
+// candidates
+const cw=$("#cands");
+if(!cw.children.length) cw.innerHTML=C.map(c=>`<div class="cand" id="c-${c.id}">
+<div class="abbr" style="color:${c.warna}">${c.singkatan}<span class="lead-tag">Depan</span></div>
+<div class="big num" style="color:${c.warna}" data-v="0">0</div>
+<div class="pct num" style="color:${c.warna}">0.00%</div>
+<div class="who" title="${c.nama} (${c.parti})">${c.nama}</div></div>`).join("");
+C.forEach(c=>{const el=$("#c-"+c.id);animateNum(el.querySelector(".big"),tot[c.id]);
+el.querySelector(".pct").textContent=(all?tot[c.id]/all*100:0).toFixed(2)+"%";
+el.classList.toggle("leading",all>0&&ranked[0].id===c.id&&tot[ranked[0].id]>tot[ranked[1].id])});
+const bar=$("#bar");
+if(!bar.children.length) bar.innerHTML=C.map(c=>`<span style="background:${c.warna}" title="${c.singkatan}"></span>`).join("");
+[...bar.children].forEach((s,i)=>{const v=tot[C[i].id];s.style.flexGrow=all?v:1;s.style.flexBasis="0";s.style.opacity=all?1:.18});
+const lead=ranked[0],run=ranked[1],gap=tot[lead.id]-tot[run.id];
+const ll=$("#leadline");
+if(!all){ll.textContent="Menunggu keputusan pertama";ll.style.color="var(--muted)"}
+else if(gap===0){ll.textContent=`${lead.singkatan} dan ${run.singkatan} seri`;ll.style.color="var(--text)"}
+else{ll.textContent=`${lead.singkatan} mendahului dengan ${fmt(gap)} undi`;ll.style.color=lead.warna}
+animateNum($("#s-total"),all);
+$("#s-pusat").textContent=`${done.length} / ${P.length}`;
+animateNum($("#s-tolak"),tolak);
+if(D.pengundi_berdaftar){$("#s-turnout").textContent=((all+tolak)/D.pengundi_berdaftar*100).toFixed(1)+"%";$("#s-k4").textContent=`Keluar mengundi (${fmt(D.pengundi_berdaftar)} berdaftar)`}
+else{$("#s-turnout").textContent=`${fmt(all+tolak)}`;$("#s-k4").textContent="Jumlah kertas undi"}
+$("#legend").innerHTML=C.map(c=>`<span style="color:${c.warna}"><i style="background:${c.warna}"></i>${c.singkatan}</span>`).join("");
+drawChart(C,done);
+drawPD(C,P);
+drawTable(C,P,tot,tolak);
+$("#note").textContent=D.nota||"";
+prevDone=new Set(done.map(p=>p.id));first=false;
+}
+function drawPD(C,P){
+const groups={};P.forEach(p=>(groups[p.daerah]=groups[p.daerah]||[]).push(p));
+$("#pd").innerHTML=Object.entries(groups).map(([name,ps])=>{
+const t={};C.forEach(c=>t[c.id]=0);const dn=ps.filter(reported);dn.forEach(p=>C.forEach(c=>t[c.id]+=(+p.undi[c.id]||0)));
+const s=Object.values(t).reduce((a,b)=>a+b,0);const top=[...C].sort((a,b)=>t[b.id]-t[a.id])[0];
+return `<div class="pd-row"><div class="top"><b>${name}</b><span class="num muted">${dn.length} / ${ps.length} pusat</span></div>
+<div class="mini">${C.map(c=>`<span style="background:${c.warna};flex:${s?t[c.id]:0} 0 0"></span>`).join("")}</div>
+<div class="meta num">${s?`${top.singkatan} ${fmt(t[top.id])} · ${C.filter(c=>c.id!==top.id).map(c=>`${c.singkatan} ${fmt(t[c.id])}`).join(" · ")}`:"Belum ada laporan"}</div></div>`}).join("");
+}
+function drawTable(C,P,tot,tolak){
+$("#thead").innerHTML=`<tr><th>Pusat mengundi</th>${C.map(c=>`<th style="color:${c.warna}">${c.singkatan}</th>`).join("")}<th>Ditolak</th></tr>`;
+let rows="",cards="",cur=null;
+const list=P.filter(p=>filter==="all"||(filter==="done"?reported(p):!reported(p)));
+list.forEach(p=>{
+const r=reported(p),fresh=r&&!first&&!prevDone.has(p.id);
+const max=r?Math.max(...C.map(c=>+p.undi[c.id]||0)):-1;
+if(p.daerah!==cur){cur=p.daerah;rows+=`<tr class="grp"><td colspan="${C.length+2}">${p.daerah} · ${p.kod}</td></tr>`;cards+=`<div class="grp-label">${p.daerah} · ${p.kod}</div>`}
+const time=p.masa?`Direkod ${p.masa} MYT`:"Menunggu";
+rows+=`<tr class="${r?"":"wait"} ${fresh?"fresh":""}"><td><span class="pc-name">${p.nama}</span><span class="pc-time">${time}</span></td>
+${C.map(c=>{const v=r?(+p.undi[c.id]||0):null;return `<td class="num ${v===max&&max>0?"w":""}" style="color:${r?c.warna:""}">${v===null?"–":fmt(v)}</td>`}).join("")}
+<td class="num muted">${r?fmt(+p.ditolak||0):"–"}</td></tr>`;
+const s=r?sumP(p):0;
+cards+=`<div class="pc ${r?"":"wait"} ${fresh?"fresh":""}"><div class="t"><b>${p.nama}</b><span>${p.masa?p.masa:"Menunggu"}</span></div>
+${r?`<div class="vals">${C.map(c=>`<div style="color:${c.warna}">${c.singkatan}<strong class="num">${fmt(+p.undi[c.id]||0)}</strong></div>`).join("")}</div>
+<div class="mini">${C.map(c=>`<span style="background:${c.warna};flex:${s?(+p.undi[c.id]||0):0} 0 0"></span>`).join("")}</div>`:""}</div>`;
+});
+if(!list.length){rows=`<tr><td colspan="${C.length+2}" class="faint" style="text-align:center;padding:30px">Tiada pusat dalam senarai ini</td></tr>`;cards=`<div class="faint" style="text-align:center;padding:24px">Tiada pusat dalam senarai ini</div>`}
+rows+=`<tr class="total"><td>JUMLAH</td>${C.map(c=>`<td class="num" style="color:${c.warna}">${fmt(tot[c.id])}</td>`).join("")}<td class="num muted">${fmt(tolak)}</td></tr>`;
+$("#tbody").innerHTML=rows;
+cards+=`<div class="pc"><div class="t"><b>JUMLAH</b><span>${P.filter(reported).length}/${P.length} pusat</span></div><div class="vals">${C.map(c=>`<div style="color:${c.warna}">${c.singkatan}<strong class="num">${fmt(tot[c.id])}</strong></div>`).join("")}</div></div>`;
+$("#cards").innerHTML=cards;
+}
+// chart: cumulative step lines in reporting order
+let chartPts=[];
+function drawChart(C,done){
+const box=$("#chartbox");
+const pts=done.filter(p=>p.masa).sort((a,b)=>a.masa.localeCompare(b.masa));
+if(pts.length<1){box.innerHTML=`<div class="empty">Graf akan dipaparkan sebaik sahaja keputusan pusat pertama direkodkan.</div>`;return}
+const toMin=s=>{const[h,m]=s.split(":").map(Number);return h*60+m};
+const cum={};C.forEach(c=>cum[c.id]=0);
+chartPts=pts.map(p=>{C.forEach(c=>cum[c.id]+=(+p.undi[c.id]||0));return{t:toMin(p.masa),masa:p.masa,nama:p.nama,v:{...cum}}});
+const W=Math.max(320,box.clientWidth||600),H=Math.round(Math.min(320,Math.max(220,W*.5))),L=46,R=12,T=12,B=28;
+let t0=chartPts[0].t,t1=chartPts[chartPts.length-1].t;if(t1-t0<30){t0-=15;t1+=15}
+const vmax=Math.max(...chartPts.map(p=>Math.max(...Object.values(p.v))));
+const step=niceStep(vmax/4),ymax=Math.max(step,Math.ceil(vmax/step)*step);
+const x=t=>L+(t-t0)/(t1-t0)*(W-L-R),y=v=>T+(1-v/ymax)*(H-T-B);
+let g="";
+for(let v=0;v<=ymax;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--faint)">${fmt(v)}</text>`;
+const ticks=4;for(let i=0;i<=ticks;i++){const t=t0+(t1-t0)*i/ticks,hh=String(Math.floor(t/60)).padStart(2,"0"),mm=String(Math.round(t%60)).padStart(2,"0");
+g+=`<text x="${x(t)}" y="${H-6}" text-anchor="${i===0?"start":i===ticks?"end":"middle"}" font-size="11" fill="var(--faint)">${hh}:${mm}</text>`}
+let lines="";
+C.forEach(c=>{let d=`M${x(t0)},${y(0)}`;chartPts.forEach(p=>{d+=` H${x(p.t)} V${y(p.v[c.id])}`});
+const len=W*3;
+lines+=`<path d="${d}" fill="none" stroke="${c.warna}" stroke-width="2.25" stroke-linejoin="round" ${first&&!RM?`stroke-dasharray="${len}" stroke-dashoffset="${len}" style="animation:draw 1.1s var(--ease) forwards"`:""}/>`;
+const lp=chartPts[chartPts.length-1];lines+=`<circle cx="${x(lp.t)}" cy="${y(lp.v[c.id])}" r="4" fill="${c.warna}"/>`;});
+box.innerHTML=`<style>@keyframes draw{to{stroke-dashoffset:0}}</style><div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf undi terkumpul">${g}${lines}
+<line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/></svg><div class="tip" id="tip"></div></div>
+<div class="lastline num" id="lastline"></div>`;
+const lp=chartPts[chartPts.length-1];
+const lastTxt=p=>`${p.masa} MYT — ${C.map(c=>`${c.singkatan} ${fmt(p.v[c.id])}`).join(" | ")}`;
+$("#lastline").textContent=lastTxt(lp);
+const svg=box.querySelector("svg"),tip=$("#tip"),xh=$("#xh");
+const move=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;
+let best=chartPts[0];chartPts.forEach(p=>{if(Math.abs(x(p.t)-px)<Math.abs(x(best.t)-px))best=p});
+xh.setAttribute("x1",x(best.t));xh.setAttribute("x2",x(best.t));xh.setAttribute("opacity",1);
+tip.innerHTML=`<b class="num">${best.masa} · ${best.nama}</b>${[...C].sort((a,b)=>best.v[b.id]-best.v[a.id]).map(c=>`<div class="num" style="color:${c.warna}">${c.singkatan} ${fmt(best.v[c.id])}</div>`).join("")}`;
+const left=x(best.t)/W*r.width;tip.style.left=Math.min(Math.max(0,left-80),r.width-170)+"px";tip.classList.add("on");};
+svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);
+svg.addEventListener("pointerleave",()=>{tip.classList.remove("on");xh.setAttribute("opacity",0)});
+}
+function niceStep(v){if(v<=0)return 100;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
+// filter segmented control
+function placeInd(){const b=$("#filter [aria-pressed=true]"),ind=$("#filter .ind");ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft}px)`}
+$("#filter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;
+document.querySelectorAll("#filter button").forEach(x=>x.setAttribute("aria-pressed",x===b));placeInd();if(D)drawTable(D.calon,D.pusat,...totals())});
+function totals(){const t={};D.calon.forEach(c=>t[c.id]=0);let tl=0;D.pusat.filter(reported).forEach(p=>{D.calon.forEach(c=>t[c.id]+=(+p.undi[c.id]||0));tl+=(+p.ditolak||0)});return[t,tl]}
+$("#b-csv").onclick=()=>{if(!D)return;const C=D.calon;
+const esc=s=>`"${String(s).replace(/"/g,'""')}"`;
+let csv=["Daerah","Kod","Pusat",...C.map(c=>`${c.singkatan} (${c.nama})`),"Ditolak","Masa"].map(esc).join(",")+"\n";
+D.pusat.forEach(p=>{const r=reported(p);csv+=[p.daerah,p.kod,p.nama,...C.map(c=>r?(+p.undi[c.id]||0):""),r?(+p.ditolak||0):"",p.masa||""].map(esc).join(",")+"\n"});
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download=`N21-Tebedu-${D.tarikh}.csv`;a.click();toast("CSV dimuat turun")};
+$("#b-print").onclick=()=>print();
+$("#b-reload").onclick=()=>load(true);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{placeInd();if(D)drawChart(D.calon,D.pusat.filter(reported))},150)});
+document.fonts&&document.fonts.ready.then(placeInd);placeInd();
+load();setInterval(()=>{if(!document.hidden)load()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+</script>
+</body>
+</html>

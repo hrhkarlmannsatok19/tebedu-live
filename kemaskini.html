@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F0F17">
+<meta name="robots" content="noindex">
+<title>Kemas kini data · N.21 Tebedu</title>
+<meta name="claude:search" content="Borang kemas kini undi bagi papan live count N.21 Tebedu. Petugas mengisi undi setiap pusat mengundi dan memuat turun fail data.json untuk diterbitkan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1100px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;min-height:44px}
+.back svg{width:18px;height:18px}
+.sticky{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+margin:0 -18px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.tot{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:750;font-size:15px}
+.tot span small{font-weight:500;color:var(--muted);margin-left:4px}
+.steps{margin:14px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+.steps li{margin:6px 0}.steps b{color:var(--text)}
+.row-set{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.row-set{grid-template-columns:1fr 1fr}}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--muted);font-weight:600}
+input{font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line2);border-radius:12px;min-height:46px;padding:0 12px;width:100%;
+font-variant-numeric:tabular-nums;transition:border-color var(--d-fast) var(--ease)}
+input:focus{border-color:#8a8aa3;outline:none}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.grp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:750;margin:22px 2px 8px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;transition:border-color var(--d-mod) var(--ease)}
+.pc.done{border-color:#3a4a40}
+.pc .t{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pc .t b{font-weight:650}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--faint);white-space:nowrap}
+.pc.done .badge{background:rgba(76,195,138,.14);color:#4CC38A}
+.ins{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.ins{grid-template-columns:repeat(var(--n),1fr) 1fr 1fr}}
+.ins label{display:grid;gap:4px;font-size:12px;font-weight:750;letter-spacing:.08em}
+.list{display:grid;gap:10px}
+@media(min-width:1024px){.list{grid-template-columns:1fr}}
+.bar-actions{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;padding:12px 18px calc(env(safe-area-inset-bottom) + 12px);margin:24px -18px 0;
+background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar-actions .btn.primary{flex:1 1 220px;justify-content:center}
+@media(max-width:520px){.bar-actions .btn{flex:1 1 calc(50% - 10px);justify-content:center;white-space:nowrap;padding:0 10px;font-size:14px}}
+.clear{appearance:none;border:0;background:none;color:var(--faint);font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;padding:0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html"><span data-i="ArrowLeft"></span>Kembali ke paparan</a>
+<div class="eyebrow" style="margin-top:8px">Kemas kini data</div>
+<h1 style="font-size:clamp(2rem,1.5rem + 2.4vw,3.2rem)">N.21 Tebedu</h1>
+<p class="sub">Isi undi setiap pusat dari Borang 14, kemudian terbitkan fail <span class="num">data.json</span>.</p>
+<div class="sticky" style="margin-top:20px"><div class="tot num" id="tot"></div></div>
+<section class="card" style="margin-top:20px">
+<h2>Cara terbitkan</h2>
+<ol class="steps">
+<li>Isi angka di bawah. Draf disimpan automatik dalam pelayar ini.</li>
+<li>Tekan <b>Muat turun data.json</b>.</li>
+<li>Di GitHub, buka repo ini → <b>Add file → Upload files</b>, seret <span class="num">data.json</span> baharu, tekan <b>Commit changes</b>.</li>
+<li>Paparan utama akan menunjukkan angka baharu dalam masa kira-kira 1 minit.</li>
+</ol>
+</section>
+<section class="card" style="margin-top:16px">
+<h2>Tetapan</h2>
+<div class="row-set" style="margin-top:16px">
+<label class="f">Jumlah pengundi berdaftar (pilihan)<input id="reg" type="number" inputmode="numeric" min="0" placeholder="cth. 12040"></label>
+<label class="f">Tarikh pengundian<input id="tarikh" type="date"></label>
+</div>
+</section>
+<div id="list"></div>
+<div class="bar-actions">
+<button class="btn primary" id="b-dl" type="button"><span data-i="DocumentDownload"></span>Muat turun data.json</button>
+<button class="btn" id="b-copy" type="button"><span data-i="Copy"></span>Salin JSON</button>
+<label class="btn" style="position:relative"><span data-i="Upload"></span>Import fail<input id="imp" type="file" accept=".json,application/json" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+<button class="btn" id="b-reset" type="button"><span data-i="Refresh"></span>Ambil semula dari laman</button>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/reicon@1.2.6/cdn/reicon.js"></script>
+<script>
+const $=s=>document.querySelector(s);const KEY="tebedu-live-draft";
+const fmt=n=>(n||0).toLocaleString("en-US");
+const KB=n=>n.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase();document.querySelectorAll("[data-i]").forEach(e=>e.outerHTML=`<re-icon icon="${KB(e.dataset.i)}" size="18" decorative></re-icon>`);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200)}
+let D;
+const nowMYT=()=>{const d=new Date(Date.now()+8*3600e3);return d.toISOString().slice(0,16)+":00+08:00"};
+const hhmm=()=>nowMYT().slice(11,16);
+const reported=p=>p.undi&&Object.values(p.undi).some(v=>v!==null&&v!=="");
+async function fetchSite(){const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;return r.json()}
+async function init(){
+const draft=localStorage.getItem(KEY);
+try{D=draft?JSON.parse(draft):await fetchSite()}catch(e){toast("Gagal memuatkan data.json");return}
+build();
+}
+function save(){D.kemaskini=nowMYT();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}totals()}
+function totals(){
+const t={};D.calon.forEach(c=>t[c.id]=0);let tl=0,n=0;
+D.pusat.forEach(p=>{if(!reported(p))return;n++;D.calon.forEach(c=>t[c.id]+=(+p.undi[c.id]||0));tl+=(+p.ditolak||0)});
+$("#tot").innerHTML=D.calon.map(c=>`<span style="color:${c.warna}">${c.singkatan} ${fmt(t[c.id])}</span>`).join("")+`<span>Ditolak ${fmt(tl)}</span><span>${n}/${D.pusat.length}<small>pusat</small></span>`;
+}
+function build(){
+$("#reg").value=D.pengundi_berdaftar??"";$("#tarikh").value=D.tarikh||"";
+let h="",cur=null;
+D.pusat.forEach((p,i)=>{
+if(p.daerah!==cur){if(cur!==null)h+="</div>";cur=p.daerah;h+=`<div class="grp">${p.daerah} · ${p.kod}</div><div class="list">`}
+const r=reported(p);
+h+=`<div class="pc ${r?"done":""}" data-i="${i}"><div class="t"><b>${p.nama}</b><span class="badge">${r?"Direkod "+(p.masa||""):"Menunggu"}</span></div>
+<div class="ins" style="--n:${D.calon.length}">
+${D.calon.map(c=>`<label style="color:${c.warna}">${c.singkatan}<input type="number" inputmode="numeric" min="0" data-c="${c.id}" value="${p.undi&&p.undi[c.id]!=null?p.undi[c.id]:""}" aria-label="${c.singkatan} – ${p.nama}"></label>`).join("")}
+<label class="faint">DITOLAK<input type="number" inputmode="numeric" min="0" data-c="_tolak" value="${p.ditolak??""}"></label>
+<label class="faint">MASA<input type="time" data-c="_masa" value="${p.masa||""}"></label></div>
+${r?`<div><button class="clear" type="button" data-clear>Kosongkan pusat ini</button></div>`:""}</div>`;
+});
+h+="</div>";$("#list").innerHTML=h;totals();
+}
+$("#list").addEventListener("input",e=>{
+const inp=e.target,card=inp.closest(".pc");if(!card)return;const p=D.pusat[+card.dataset.i],k=inp.dataset.c,v=inp.value===""?null:Math.max(0,parseInt(inp.value,10));
+if(k==="_tolak")p.ditolak=v;else if(k==="_masa")p.masa=inp.value||null;
+else{p.undi=p.undi||{};D.calon.forEach(c=>{if(!(c.id in p.undi))p.undi[c.id]=null});p.undi[k]=v;
+if(!reported(p))p.undi=null;
+if(reported(p)&&!p.masa){p.masa=hhmm();card.querySelector('[data-c="_masa"]').value=p.masa}}
+const r=reported(p);card.classList.toggle("done",r);card.querySelector(".badge").textContent=r?"Direkod "+(p.masa||""):"Menunggu";
+save();
+});
+$("#list").addEventListener("click",e=>{if(!e.target.matches("[data-clear]"))return;const card=e.target.closest(".pc"),p=D.pusat[+card.dataset.i];
+p.undi=null;p.ditolak=null;p.masa=null;save();build();toast("Pusat dikosongkan")});
+$("#reg").oninput=e=>{D.pengundi_berdaftar=e.target.value?+e.target.value:null;save()};
+$("#tarikh").oninput=e=>{D.tarikh=e.target.value;save()};
+const out=()=>JSON.stringify({...D,kemaskini:nowMYT()},null,2);
+$("#b-dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out()],{type:"application/json"}));a.download="data.json";a.click();toast("data.json dimuat turun")};
+$("#b-copy").onclick=async()=>{try{await navigator.clipboard.writeText(out());toast("JSON disalin")}catch(e){toast("Tidak dapat menyalin")}};
+$("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{D=JSON.parse(await f.text());save();build();toast("Fail diimport")}catch(x){toast("Fail tidak sah")}e.target.value=""};
+$("#b-reset").onclick=async()=>{try{D=await fetchSite();localStorage.removeItem(KEY);build();toast("Data terkini dari laman dimuatkan")}catch(e){toast("Gagal memuatkan")}};
+init();
+</script>
+</body>
+</html>

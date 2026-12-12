@@ -1,0 +1,265 @@
+{
+ "kerusi": "N.21 Tebedu",
+ "tajuk": "Penyata Pengundian",
+ "tarikh": "2026-12-12",
+ "kemaskini": null,
+ "pengundi_berdaftar": null,
+ "nota": "Angka berdasarkan laporan dan gambar Borang 14 yang dikemukakan oleh petugas, bukan keputusan rasmi SPR. Peratus berdasarkan jumlah undi calon yang direkodkan; undi ditolak tidak termasuk. Masa ialah waktu Malaysia (UTC+8).",
+ "calon": [
+  {
+   "id": "gps",
+   "singkatan": "GPS",
+   "nama": "Dr Simon Sinang Bada",
+   "parti": "PBB / GPS",
+   "warna": "#F2555A"
+  },
+  {
+   "id": "pbds",
+   "singkatan": "PBDS",
+   "nama": "Kembi Rigong",
+   "parti": "PBDS",
+   "warna": "#F5B03D"
+  },
+  {
+   "id": "pbk",
+   "singkatan": "PBK",
+   "nama": "Anselm Diye",
+   "parti": "PBK",
+   "warna": "#4CC38A"
+  },
+  {
+   "id": "bebas",
+   "singkatan": "BEBAS",
+   "nama": "Roland Bangu",
+   "parti": "Bebas",
+   "warna": "#9B9BAD"
+  }
+ ],
+ "pusat": [
+  {
+   "id": "p01",
+   "daerah": "Bentang",
+   "kod": "199/21/01",
+   "nama": "SK All St. Plaman Nyabet",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p02",
+   "daerah": "Bentang",
+   "kod": "199/21/01",
+   "nama": "SK St. John Taee",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p03",
+   "daerah": "Bentang",
+   "kod": "199/21/01",
+   "nama": "SK Parunsuan",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p04",
+   "daerah": "Lanchang",
+   "kod": "199/21/02",
+   "nama": "SK St. Mathew Lanchang",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p05",
+   "daerah": "Lanchang",
+   "kod": "199/21/02",
+   "nama": "SK St. Dominic Pichin",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p06",
+   "daerah": "Tebedu",
+   "kod": "199/21/03",
+   "nama": "SK Tepoi",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p07",
+   "daerah": "Tebedu",
+   "kod": "199/21/03",
+   "nama": "SK Temong",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p08",
+   "daerah": "Tebedu",
+   "kod": "199/21/03",
+   "nama": "SK Entubuh",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p09",
+   "daerah": "Tebedu",
+   "kod": "199/21/03",
+   "nama": "SK Sejijag",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p10",
+   "daerah": "Tebedu",
+   "kod": "199/21/03",
+   "nama": "SK Tebedu",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p11",
+   "daerah": "Tebedu",
+   "kod": "199/21/03",
+   "nama": "SK Sungan",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p12",
+   "daerah": "Tebedu",
+   "kod": "199/21/03",
+   "nama": "SK Tema",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p13",
+   "daerah": "Tebedu",
+   "kod": "199/21/03",
+   "nama": "SK Sg. Semaran",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p14",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "SK Gahat Mawang",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p15",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "Bangunan Kelas Tadika Bidak",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p16",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "SK Reteh",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p17",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "SK Mawang Taup",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p18",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "Balai Raya Kujang Sain",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p19",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "Balai Raya Kpg. Kujang Mawang",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p20",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "SK Kujang Mawang",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p21",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "SK Tesu",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p22",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "Bilik Gerakan JKKK Kpg. Daha Seroban",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p23",
+   "daerah": "Amo",
+   "kod": "199/21/04",
+   "nama": "Balai Raya Kpg. Daga Kisau",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p24",
+   "daerah": "Mengarat",
+   "kod": "199/21/05",
+   "nama": "SK Lobang Batu",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  },
+  {
+   "id": "p25",
+   "daerah": "Mengarat",
+   "kod": "199/21/05",
+   "nama": "SK Krusen",
+   "undi": null,
+   "ditolak": null,
+   "masa": null
+  }
+ ]
+}
