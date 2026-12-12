@@ -2,7 +2,7 @@
  "kerusi": "N.21 Tebedu",
  "tajuk": "Penyata Pengundian",
  "tarikh": "2026-12-12",
- "kemaskini": "2026-12-12T15:26:00+08:00",
+ "kemaskini": "2026-12-12T15:32:00+08:00",
  "pengundi_berdaftar": null,
  "nota": "Angka berdasarkan laporan dan gambar Borang 14 yang dikemukakan oleh petugas, bukan keputusan rasmi SPR. Peratus berdasarkan jumlah undi calon yang direkodkan; undi ditolak tidak termasuk. Masa ialah waktu Malaysia (UTC+8).",
  "calon": [
@@ -230,9 +230,14 @@
    "daerah": "Amo",
    "kod": "199/21/04",
    "nama": "Bilik Gerakan JKKK Kpg. Daha Seroban",
-   "undi": null,
+   "undi": {
+    "gps": 88,
+    "pbds": 16,
+    "pbk": 4,
+    "bebas": 0
+   },
    "ditolak": null,
-   "masa": null
+   "masa": "15:31"
   },
   {
    "id": "p23",
