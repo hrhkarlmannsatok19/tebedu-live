@@ -2,7 +2,7 @@
  "kerusi": "N.21 Tebedu",
  "tajuk": "Penyata Pengundian",
  "tarikh": "2026-12-12",
- "kemaskini": "2026-12-12T18:04:00+08:00",
+ "kemaskini": "2026-12-12T18:07:00+08:00",
  "pengundi_berdaftar": null,
  "nota": "Angka berdasarkan laporan dan gambar Borang 14 yang dikemukakan oleh petugas, bukan keputusan rasmi SPR. Peratus berdasarkan jumlah undi calon yang direkodkan; undi ditolak tidak termasuk. Masa ialah waktu Malaysia (UTC+8).",
  "calon": [
@@ -96,9 +96,14 @@
    "daerah": "Tebedu",
    "kod": "199/21/03",
    "nama": "SK Tepoi",
-   "undi": null,
-   "ditolak": null,
-   "masa": null
+   "undi": {
+    "gps": 185,
+    "pbds": 46,
+    "pbk": 4,
+    "bebas": 3
+   },
+   "ditolak": 0,
+   "masa": "18:07"
   },
   {
    "id": "p07",
