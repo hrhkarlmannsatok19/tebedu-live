@@ -2,7 +2,7 @@
  "kerusi": "N.21 Tebedu",
  "tajuk": "Penyata Pengundian",
  "tarikh": "2026-12-12",
- "kemaskini": "2026-12-12T19:52:00+08:00",
+ "kemaskini": "2026-12-12T20:03:00+08:00",
  "pengundi_berdaftar": null,
  "nota": "Angka berdasarkan laporan dan gambar Borang 14 yang dikemukakan oleh petugas, bukan keputusan rasmi SPR. Peratus berdasarkan jumlah undi calon yang direkodkan; undi ditolak tidak termasuk. Masa ialah waktu Malaysia (UTC+8).",
  "calon": [
@@ -64,9 +64,14 @@
    "daerah": "Bentang",
    "kod": "199/21/01",
    "nama": "SK Parunsuan",
-   "undi": null,
-   "ditolak": null,
-   "masa": null
+   "undi": {
+    "gps": 688,
+    "pbds": 192,
+    "pbk": 22,
+    "bebas": 5
+   },
+   "ditolak": 6,
+   "masa": "20:03"
   },
   {
    "id": "p04",
