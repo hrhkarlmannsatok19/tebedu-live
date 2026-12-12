@@ -2,7 +2,7 @@
  "kerusi": "N.21 Tebedu",
  "tajuk": "Penyata Pengundian",
  "tarikh": "2026-12-12",
- "kemaskini": "2026-12-12T18:28:00+08:00",
+ "kemaskini": "2026-12-12T18:45:00+08:00",
  "pengundi_berdaftar": null,
  "nota": "Angka berdasarkan laporan dan gambar Borang 14 yang dikemukakan oleh petugas, bukan keputusan rasmi SPR. Peratus berdasarkan jumlah undi calon yang direkodkan; undi ditolak tidak termasuk. Masa ialah waktu Malaysia (UTC+8).",
  "calon": [
@@ -174,9 +174,14 @@
    "daerah": "Tebedu",
    "kod": "199/21/03",
    "nama": "SK Sg. Semaran",
-   "undi": null,
-   "ditolak": null,
-   "masa": null
+   "undi": {
+    "gps": 547,
+    "pbds": 70,
+    "pbk": 11,
+    "bebas": 11
+   },
+   "ditolak": 11,
+   "masa": "18:45"
   },
   {
    "id": "p14",
